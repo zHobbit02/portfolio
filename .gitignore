@@ -1,0 +1,6 @@
+node_modules
+dist
+assets-src
+*.local
+docs/superpowers
+tsconfig.tsbuildinfo

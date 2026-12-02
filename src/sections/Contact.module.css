@@ -1,0 +1,35 @@
+/* One screen tall: everything scales with the viewport height so the whole footer fits. */
+.contact {
+  display: flex; flex-direction: column; height: 100svh; min-height: 560px;
+  padding: clamp(28px, 7vh, 96px) var(--pad) clamp(14px, 2.4vh, 24px);
+  background: var(--bg-2); color: var(--fg); overflow: hidden; border-top: 2px solid var(--accent);
+}
+.topRow { display: grid; grid-template-columns: 1fr minmax(260px, 30%); gap: 40px; }
+.spot { min-height: 30vh; }
+.top { display: grid; gap: clamp(8px, 1.8vh, 18px); max-width: 760px; align-content: start; }
+.title {
+  margin: 0; font-family: var(--font-display); font-weight: 900; font-stretch: 125%; text-transform: uppercase;
+  font-size: min(8vw, 11vh); line-height: 0.85; letter-spacing: -0.02em;
+}
+.lead { margin: 0; font-size: clamp(15px, 2vh, 20px); opacity: 0.8; }
+.cable { max-width: 420px; }
+
+.links { list-style: none; margin: clamp(12px, 3vh, 40px) 0 0; padding: 0; display: grid; }
+.links li {
+  display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: baseline;
+  padding: clamp(6px, 1.4vh, 14px) 0; border-top: 2px solid rgba(236, 235, 230, 0.2);
+}
+.label { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.6; }
+.links a { font-size: clamp(17px, 3.2vh, 34px); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; transition: color 0.2s var(--ease-out); }
+.links a:hover { color: var(--accent); }
+.giant {
+  margin: auto 0 0; padding-top: 2vh; font-family: var(--font-display); font-weight: 900; font-stretch: 125%; text-transform: uppercase;
+  font-size: min(14.2vw, 22vh); line-height: 0.75; letter-spacing: -0.03em; color: var(--accent); white-space: nowrap;
+}
+.small { margin: clamp(8px, 1.6vh, 20px) 0 0; font-family: var(--font-mono); font-size: 12px; opacity: 0.6; }
+@media (max-width: 1000px) {
+  .contact { height: auto; min-height: 100svh; }
+  .topRow { grid-template-columns: 1fr; }
+  .spot { display: none; }
+}
+@media (max-width: 767px) { .links li { grid-template-columns: 1fr; gap: 4px; } }

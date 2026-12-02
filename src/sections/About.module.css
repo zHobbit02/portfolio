@@ -1,0 +1,8 @@
+.about { position: relative; z-index: 1; padding: clamp(96px, 16vw, 220px) var(--pad); max-width: 1500px; }
+.tag { margin: 0 0 28px; font-family: var(--font-mono); font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); }
+.text {
+  margin: 0; font-family: var(--font-display); font-weight: 700; font-stretch: 100%;
+  font-size: clamp(28px, 3.9vw, 62px); line-height: 1.12; letter-spacing: -0.015em;
+}
+.word { color: rgba(236, 235, 230, 0.14); transition: color 0.5s var(--ease-out); }
+.word[data-lit='true'] { color: var(--fg); }

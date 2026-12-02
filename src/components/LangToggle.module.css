@@ -1,0 +1,8 @@
+.toggle { display: inline-flex; gap: 2px; font-family: var(--font-mono); font-size: 13px; }
+.toggle button {
+  border: 0; background: transparent; color: var(--fg-2); padding: 6px 10px; cursor: pointer;
+  font: inherit; letter-spacing: 0.06em; transition: color 0.2s var(--ease-out), background 0.2s var(--ease-out);
+}
+.toggle button[aria-pressed='true'] { background: var(--fg); color: var(--bg); }
+.toggle button:hover { color: var(--fg); }
+.toggle button[aria-pressed='true']:hover { color: var(--bg); }

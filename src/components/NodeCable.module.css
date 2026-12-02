@@ -1,0 +1,7 @@
+.row { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
+.node { padding: 6px 10px; background: var(--fg); color: var(--bg); white-space: nowrap; }
+.node:last-child { background: var(--accent); color: var(--fg); }
+.svg { flex: 1; height: 40px; min-width: 40px; overflow: visible; }
+.svg path { fill: none; stroke: var(--fg); stroke-width: 2px; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.anim[data-drawn='false'] { stroke-dashoffset: 1; }
+.anim { transition: stroke-dashoffset 1.2s var(--ease-out); }

@@ -1,0 +1,12 @@
+import { render, screen } from '@testing-library/react';
+import { LangProvider } from '../i18n/LangProvider';
+import { Contact } from './Contact';
+
+test('contato: e-mail, LinkedIn e GitHub, sem formulário', () => {
+  render(<LangProvider initial="pt"><Contact /></LangProvider>);
+  expect(screen.getByRole('link', { name: 'victor.holanda13@hotmail.com' })).toHaveAttribute('href', 'mailto:victor.holanda13@hotmail.com');
+  expect(screen.getByRole('link', { name: /github/i })).toHaveAttribute('href', 'https://github.com/zHobbit02');
+  expect(screen.getByRole('link', { name: /linkedin/i })).toHaveAttribute('href', 'https://www.linkedin.com/in/victor-holanda-de-oliveira/');
+  expect(screen.queryByRole('link', { name: /tiktok|instagram/i })).toBeNull();
+  expect(screen.queryByRole('form')).toBeNull();
+});
