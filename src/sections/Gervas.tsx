@@ -40,7 +40,8 @@ export function Gervas() {
         const layout = () => {
           const r = (el: Element) => { const b = el.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; };
           return {
-            spots: [...document.querySelectorAll('[data-gervas-spot]')].map(r),
+            // phones: the head stays in its own frame instead of travelling down the page
+            spots: (window.innerWidth < 768 ? [spot.current!] : [...document.querySelectorAll('[data-gervas-spot]')]).map(r),
             avoid: [r(copy.current!), r(spot.current!)],
             spawn: section.current ? r(section.current) : null,
           };

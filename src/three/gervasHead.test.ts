@@ -50,3 +50,12 @@ test('entre dois espaços ela se desmonta e se remonta no próximo', () => {
   const arriving = headTarget([{ x: 900, y: -1500, w: 600, h: 1000 }, { x: 900, y: 500, w: 600, h: 1000 }], 1600, 900);
   expect(arriving.hidden).toBe(false);                 // close to the next spot: assembled again
 });
+
+test('no celular a cabeça fica fixa no centro do seu espaço, sem seguir o leitor', () => {
+  const spot = { x: 20, y: 300, w: 335, h: 260 };
+  const a = headTarget([spot], 375, 812);
+  expect(a.x).toBeCloseTo(187.5);
+  expect(a.y).toBeCloseTo(430);
+  const b = headTarget([{ ...spot, y: -100 }], 375, 812);
+  expect(b.y).toBeCloseTo(30);
+});

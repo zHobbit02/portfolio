@@ -84,6 +84,11 @@ export type StageLayout = { spots: Rect[]; avoid: Rect[]; spawn: Rect | null };
 export function headTarget(spots: Rect[], vw: number, vh: number): { x: number; y: number; size: number; hidden?: boolean } {
   const list = spots.filter((s) => s.w > 160 && s.h > 160).sort((a, b) => a.y - b.y);
   if (!list.length) return { x: vw - 120, y: vh + 400, size: 200 };
+  if (vw < 768) {
+    // phones: pinned to the centre of the first spot, scrolling with the page like any other content
+    const s = list[0];
+    return { x: s.x + s.w / 2, y: s.y + s.h / 2, size: Math.min(s.w * 0.92, s.h * 0.9, vh * 0.78, 560) };
+  }
   const seg = list.map((s) => {
     const size = Math.min(s.w * 0.92, s.h * 0.9, vh * 0.78, 560);
     const x = Math.max(s.x + size * 0.5, Math.min(s.x + s.w - size * 0.55, vw - size * 0.55));
