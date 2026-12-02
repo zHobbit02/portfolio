@@ -191,7 +191,7 @@ const asciiFragment = /* glsl */ `
     vec3 sc = (texture2D(uScene, c / uRes + o).rgb + texture2D(uScene, c / uRes - o).rgb
              + texture2D(uScene, c / uRes + vec2(o.x, -o.y)).rgb + texture2D(uScene, c / uRes - vec2(o.x, -o.y)).rgb) * 0.25;
     float lum = max(sc.r, max(sc.g * 1.4, sc.b * 1.4));
-    float level = clamp(pow(lum, 0.75) * 1.15, 0., 1.);
+    float level = clamp(pow(lum, 0.7) * 1.4, 0., 1.);
     level *= 0.94 + 0.06 * sin(uTime * 3. + dot(cell, vec2(12.9898, 78.233)));   // faint shimmer
 
     float md = length(c - uMouse) / uUnit;
@@ -210,11 +210,11 @@ const asciiFragment = /* glsl */ `
     vec3 col = mix(uColor * (0.55 + 0.9 * level), vec3(1., 0.78, 0.72), hot * 0.85);
     float ga = g * min(1., 0.35 + 0.8 * level);
 
-    vec3 glow = texture2D(uGlow, vUv).rgb * 1.3 * (1. - hole);
+    vec3 glow = texture2D(uGlow, vUv).rgb * 1.75 * (1. - hole);
     float gl = clamp(max(glow.r, max(glow.g, glow.b)), 0., 1.);
     vec3 glowCol = mix(uColor, vec3(1., 0.55, 0.45), 0.4) * gl;
-    float a = ga + gl * 0.55 * (1. - ga);
-    vec3 rgb = (col * ga + glowCol * 0.55 * (1. - ga)) / max(a, 1e-4);
+    float a = ga + gl * 0.7 * (1. - ga);
+    vec3 rgb = (col * ga + glowCol * 0.7 * (1. - ga)) / max(a, 1e-4);
     gl_FragColor = vec4(rgb, a);
   }
 `;
