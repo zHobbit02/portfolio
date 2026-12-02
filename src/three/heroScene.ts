@@ -6,6 +6,8 @@ export type SceneOptions = { motion: boolean; color: string };
 export const GLYPHS = ' .`-:;=+*ox%#@';
 /** Size of one ASCII cell, CSS px. */
 export const CELL_CSS_PX = 5;
+/** Click waves alive at once. */
+const RIPPLES = 12;
 
 /** Deterministic random numbers, so the city is the same on every visit. */
 export function seeded(seed: number) {
@@ -176,7 +178,7 @@ const asciiFragment = /* glsl */ `
   uniform float uGlyphs;
   uniform vec2 uMouse;      // device px, bottom-left origin
   uniform float uHole;
-  uniform vec3 uRipple;     // xy device px, z age s (<0 none)
+  uniform vec3 uRipples[RIPPLES]; // one per click: xy device px, z age s (<0 none)
   uniform float uTime;
   uniform vec3 uColor;
   varying vec2 vUv;
@@ -195,9 +197,11 @@ const asciiFragment = /* glsl */ `
     float md = length(c - uMouse) / uUnit;
     float hole = clamp(exp(-md * md / 30.) * uHole * (1. + 0.25 * sin(uTime * 14. + cell.x + cell.y)), 0., 1.);
     float ring = 0.;
-    if (uRipple.z >= 0.) {
-      float rd = length(c - uRipple.xy) / uUnit;
-      ring = exp(-pow(rd - uRipple.z * 70., 2.) / 6.) * exp(-uRipple.z * 1.2);
+    for (int i = 0; i < RIPPLES; i++) {
+      vec3 r = uRipples[i];
+      if (r.z < 0.) continue;
+      float rd = length(c - r.xy) / uUnit;
+      ring += exp(-pow(rd - r.z * 70., 2.) / 6.) * exp(-r.z * 1.2);
     }
     level = clamp(level * (1. - hole) + ring * 0.7, 0., 0.999);
 
@@ -259,7 +263,8 @@ export class HeroScene {
   private hole = 0;
   private holeVel = 0;
   private lastMove = -10;
-  private rippleStart = -1;
+  /** Every click starts its own wave; spam-clicking stacks them (oldest is recycled past RIPPLES). */
+  private ripples: { x: number; y: number; t: number }[] = [];
   private raf = 0;
   private running = false;
   private visible = true;
@@ -286,6 +291,7 @@ export class HeroScene {
     this.asciiMat = new THREE.ShaderMaterial({
       vertexShader: quadVertex,
       fragmentShader: asciiFragment,
+      defines: { RIPPLES },
       transparent: true,
       depthTest: false,
       depthWrite: false,
@@ -299,7 +305,7 @@ export class HeroScene {
         uGlyphs: { value: GLYPHS.length },
         uMouse: { value: new THREE.Vector2(-9999, -9999) },
         uHole: { value: 0 },
-        uRipple: { value: new THREE.Vector3(0, 0, -1) },
+        uRipples: { value: Array.from({ length: RIPPLES }, () => new THREE.Vector3(0, 0, -1)) },
         uTime: { value: 0 },
         uColor: { value: red },
       },
@@ -359,7 +365,8 @@ export class HeroScene {
     const [x, y, r] = this.local(e);
     if (x < 0 || y < 0 || x > r.width || y > r.height) return;
     this.onMove(e);
-    this.rippleStart = this.clock.elapsedTime;
+    if (this.ripples.length >= RIPPLES) this.ripples.shift();
+    this.ripples.push({ x, y, t: this.clock.elapsedTime });
   };
 
   /**
@@ -407,13 +414,16 @@ export class HeroScene {
     const goal = t - this.lastMove < 0.35 ? 1 : 0;
     this.holeVel += (90 * (goal - this.hole) - 9 * this.holeVel) * dt;
     this.hole += this.holeVel * dt;
-    const age = this.rippleStart < 0 ? -1 : t - this.rippleStart;
-    if (age > 2.5) this.rippleStart = -1;
+    this.ripples = this.ripples.filter((r) => t - r.t <= 2.5);
     const u = this.asciiMat.uniforms;
     u.uTime.value = t;
     u.uHole.value = Math.max(this.hole, 0);
-    this.toDevice(this.mouseCss.x, this.mouseCss.y, u.uRipple.value);
-    u.uRipple.value.z = age > 2.5 ? -1 : age;
+    (u.uRipples.value as THREE.Vector3[]).forEach((v, i) => {
+      const r = this.ripples[i];
+      if (!r) { v.z = -1; return; }
+      this.toDevice(r.x, r.y, v);
+      v.z = t - r.t;
+    });
     this.draw();
     this.raf = requestAnimationFrame(this.tick);
   };
