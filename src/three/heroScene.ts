@@ -338,7 +338,8 @@ export class HeroScene {
     const yaw = this.swing.x + (this.opts.motion ? Math.sin(t * 0.07) * 0.05 : 0);
     const [px, py, pz] = position;
     const c = Math.cos(yaw), s = Math.sin(yaw);
-    this.view.position.set(px * c + pz * s, py + this.swing.y * 4, -px * s + pz * c);
+    // resting frame = the view with the pointer at the bottom edge (camera lifted); moving up lowers it
+    this.view.position.set(px * c + pz * s, py + 0.16 + this.swing.y * 4, -px * s + pz * c);
     this.view.lookAt(target[0], target[1], target[2]);
   }
 
@@ -357,7 +358,7 @@ export class HeroScene {
     const [x, y, r] = this.local(e);
     this.mouseCss.set(x, y);
     this.toDevice(x, y, this.asciiMat.uniforms.uMouse.value);
-    this.swingTarget.set((x / r.width - 0.5) * 0.24, (y / r.height - 0.5) * 0.08);
+    this.swingTarget.set((x / r.width - 0.5) * 0.24, (Math.min(y / r.height, 1) - 1) * 0.08);
     this.lastMove = this.clock.elapsedTime;
   };
 
