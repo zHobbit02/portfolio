@@ -8,15 +8,16 @@ import styles from './About.module.css';
 export function About() {
   const t = useT();
   const reduced = useReducedMotion();
-  const ref = useRef<HTMLElement>(null);
-  const progress = useScrollProgress(ref, 0.35, !reduced);
+  const ref = useRef<HTMLParagraphElement>(null);
+  // tracks the text itself: every word is lit by the time its last line is on screen
+  const progress = useScrollProgress(ref, 0.95, !reduced);
   const words = t('about.text').split(' ');
   const lit = Math.round(progress * words.length * 1.15);
 
   return (
-    <section id="about" ref={ref} className={styles.about} aria-labelledby="about-tag">
+    <section id="about" className={styles.about} aria-labelledby="about-tag">
       <p id="about-tag" className={styles.tag}>{t('about.tag')}</p>
-      <p className={styles.text}>
+      <p ref={ref} className={styles.text}>
         {words.map((w, i) => (
           <span key={i} className={styles.word} data-lit={i < lit}>{w} </span>
         ))}
