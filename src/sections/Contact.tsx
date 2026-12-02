@@ -30,6 +30,10 @@ export function Contact() {
           <span className={styles.label}>GitHub</span>
           <a href={fixed.github} target="_blank" rel="noopener noreferrer">GitHub · zHobbit02 ↗</a>
         </li>
+        <li>
+          <span className={styles.label}>Instagram</span>
+          <a href={fixed.instagram} target="_blank" rel="noopener noreferrer">Instagram · @_holandav ↗</a>
+        </li>
       </ul>
       <p className={styles.giant} aria-hidden="true">Holanda.</p>
       <p className={styles.small}>© {new Date().getFullYear()} · {t('footer.built')}</p>

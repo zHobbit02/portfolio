@@ -7,6 +7,8 @@ export function Hero() {
   const t = useT();
   return (
     <header className={styles.hero}>
+      {/* The bar rides down with the reader until it touches the name, then leaves with it. */}
+      <div className={styles.top}>
       <nav className={styles.bar}>
         <a className={styles.brand} href="#top">{fixed.name}</a>
         <div className={styles.links}>
@@ -18,11 +20,13 @@ export function Hero() {
         </div>
       </nav>
 
+
+      <div className={styles.stage} />
+      </div>
+
       <h1 className={styles.word} id="top">
         <span>Victor</span> <span>Holanda</span>
       </h1>
-
-      <div className={styles.stage} />
 
       <div className={styles.foot}>
         <p className={styles.tagline}>{fixed.tagline}</p>

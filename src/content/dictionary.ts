@@ -144,4 +144,5 @@ export const fixed = {
   email: 'victor.holanda13@hotmail.com',
   github: 'https://github.com/zHobbit02',
   linkedin: 'https://www.linkedin.com/in/victor-holanda-de-oliveira/',
+  instagram: 'https://www.instagram.com/_holandav/',
 } as const;
