@@ -22,11 +22,7 @@
 .label { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.6; }
 .links a { font-size: clamp(17px, 3.2vh, 34px); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; transition: color 0.2s var(--ease-out); }
 .links a:hover { color: var(--accent); }
-.giant {
-  margin: auto 0 0; padding-top: 2vh; font-family: var(--font-display); font-weight: 900; font-stretch: 125%; text-transform: uppercase;
-  font-size: min(14.2vw, 22vh); line-height: 0.75; letter-spacing: -0.03em; color: var(--accent); white-space: nowrap;
-}
-.small { margin: clamp(8px, 1.6vh, 20px) 0 0; font-family: var(--font-mono); font-size: 12px; opacity: 0.6; }
+.small { margin: auto 0 0; padding-top: clamp(8px, 1.6vh, 20px); font-family: var(--font-mono); font-size: 12px; opacity: 0.6; }
 @media (max-width: 1000px) {
   .contact { height: auto; min-height: 100svh; }
   .topRow { grid-template-columns: minmax(0, 1fr); }
@@ -35,5 +31,4 @@
 @media (max-width: 767px) {
   .links li { grid-template-columns: 1fr; gap: 4px; }
   .links a { font-size: min(4.9vw, 22px); white-space: nowrap; overflow-wrap: normal; }
-  .giant { font-size: 12.6vw; }
 }

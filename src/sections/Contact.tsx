@@ -35,7 +35,6 @@ export function Contact() {
           <a href={fixed.instagram} target="_blank" rel="noopener noreferrer">Instagram · @_holandav ↗</a>
         </li>
       </ul>
-      <p className={styles.giant} aria-hidden="true">Holanda.</p>
       <p className={styles.small}>© {new Date().getFullYear()} · {t('footer.built')}</p>
     </footer>
   );
