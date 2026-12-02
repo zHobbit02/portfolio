@@ -12,7 +12,8 @@ export function About() {
   // tracks the text itself: every word is lit by the time its last line is on screen
   const progress = useScrollProgress(ref, 0.95, !reduced);
   const words = t('about.text').split(' ');
-  const lit = Math.round(progress * words.length * 1.15);
+  // ease-in: lights slowly while the text comes into view, then accelerates to finish as the last line lands
+  const lit = Math.round(words.length * Math.min(1, (progress / 0.95) ** 2.2));
 
   return (
     <section id="about" className={styles.about} aria-labelledby="about-tag">
