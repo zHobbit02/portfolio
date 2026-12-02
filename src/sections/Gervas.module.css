@@ -3,7 +3,7 @@
   align-items: center; align-content: center; grid-template-rows: 1fr; height: calc(100svh - 80px); min-height: 600px;
   margin: 8px 0 clamp(48px, 8vh, 96px);
 }
-.canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 3; pointer-events: none; }
+.canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 3; pointer-events: none; }
 .copy { position: relative; z-index: 1; display: grid; gap: clamp(10px, 2vh, 22px); }
 .kicker { margin: 0; font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); }
 .title {
@@ -22,7 +22,7 @@
 .item li { font-family: var(--font-mono); font-size: 11px; padding: 3px 7px; background: var(--bg-2); outline: 1px solid rgba(227, 38, 47, 0.35); }
 .stage { position: relative; z-index: 0; margin: 0; width: 100%; height: min(78svh, 100%); }
 .still { width: 100%; height: 100%; display: block; object-fit: contain; }
-.labels { position: fixed; inset: 0; pointer-events: none; z-index: 4; }
+.labels { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 4; }
 .state {
   position: absolute; transform: translate(-50%, 0); display: flex; align-items: center; gap: 8px; white-space: nowrap;
   font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--fg-2);
@@ -35,7 +35,8 @@
 .dot[data-state='speaking'] { background: var(--accent-ink); animation: pulse 0.25s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: 0.25; } }
 @media (max-width: 1000px) {
-  .gervas { grid-template-columns: 1fr; height: auto; min-height: 0; }
-  .items { grid-template-columns: 1fr; }
+  .gervas { grid-template-columns: minmax(0, 1fr); height: auto; min-height: 0; }
+  .title { font-size: min(10vh, 17vw); }
+  .items { grid-template-columns: minmax(0, 1fr); }
   .stage { height: 70vw; max-height: 520px; }
 }

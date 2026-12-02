@@ -25,4 +25,14 @@
 .group li:hover .icon { outline-color: var(--brand); }
 .group li:hover .icon svg { fill: var(--brand); }
 @media (max-width: 1000px) { .stack { height: auto; } .groups { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 560px) { .groups { grid-template-columns: 1fr; } }
+/* Phones: each group is a wrapped row of compact chips instead of a tall list. */
+@media (max-width: 560px) {
+  .stack { padding: 56px var(--pad); }
+  .title { font-size: 9.4vw; margin-bottom: 22px; }
+  .groups { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .group ul { display: flex; flex-wrap: wrap; gap: 6px; }
+  .group li { gap: 7px; padding: 4px 9px 4px 4px; font-size: 13px; border: 0; background: var(--bg-2); outline: 1px solid rgba(236, 235, 230, 0.08); }
+  .group li:hover { padding-left: 4px; }
+  .icon { width: 22px; border-radius: 5px; outline: 0; }
+  .mono { font-size: 9px; }
+}
