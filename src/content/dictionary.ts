@@ -38,7 +38,7 @@ const pt = {
   'gervas.alt': 'Cabeça cromada do Gervas Face feita de cubos',
   'nav.about': 'Sobre',
   'hero.tagline': 'Desenvolvedor full-stack e de automação · n8n · React · TypeScript · Java',
-  'hero.phrase': 'Sempre em construção',
+  'hero.phrase': 'Perpetuamente em construção',
   'nav.career': 'Carreira',
   'about.tag': 'Sobre mim',
   'about.text': 'Sou o Victor, estudante de Análise e Desenvolvimento de Sistemas na FIAP. Gosto de pegar um processo manual e transformar em algo que roda sozinho: fluxos no n8n, interfaces em React e APIs em Java. Vim do atendimento, do salão de restaurante e da produção de eventos, e trouxe de lá o costume de pensar em quem está do outro lado da tela. Hoje divido meu tempo entre a faculdade, a True, empresa de apps que tenho com um sócio, e projetos para clientes.',

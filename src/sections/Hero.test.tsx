@@ -8,7 +8,7 @@ test('mostra nome, tagline e frase', () => {
   view();
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Victor Holanda');
   expect(screen.getByText('Desenvolvedor full-stack e de automação · n8n · React · TypeScript · Java')).toBeInTheDocument();
-  expect(screen.getByText('Sempre em construção')).toBeInTheDocument();
+  expect(screen.getByText('Perpetuamente em construção')).toBeInTheDocument();
 });
 
 test('tagline e frase seguem o idioma', () => {
