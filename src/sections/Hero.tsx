@@ -29,10 +29,10 @@ export function Hero() {
       </h1>
 
       <div className={styles.foot}>
-        <p className={styles.tagline}>{fixed.tagline}</p>
+        <p className={styles.tagline}>{t('hero.tagline')}</p>
         <p className={styles.phrase}>
           <span className={styles.dot} aria-hidden="true" />
-          {fixed.phrase}
+          {t('hero.phrase')}
         </p>
       </div>
     </header>

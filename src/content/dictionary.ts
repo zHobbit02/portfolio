@@ -37,6 +37,8 @@ const pt = {
   'gervas.face.f4': 'Mostra no rosto o que está fazendo: agenda, e-mail, leitura, código',
   'gervas.alt': 'Cabeça cromada do Gervas Face feita de cubos',
   'nav.about': 'Sobre',
+  'hero.tagline': 'Desenvolvedor full-stack e de automação · n8n · React · TypeScript · Java',
+  'hero.phrase': 'Sempre em construção',
   'nav.career': 'Carreira',
   'about.tag': 'Sobre mim',
   'about.text': 'Sou o Victor, estudante de Análise e Desenvolvimento de Sistemas na FIAP. Gosto de pegar um processo manual e transformar em algo que roda sozinho: fluxos no n8n, interfaces em React e APIs em Java. Vim do atendimento, do salão de restaurante e da produção de eventos, e trouxe de lá o costume de pensar em quem está do outro lado da tela. Hoje divido meu tempo entre a faculdade, a True, empresa de apps que tenho com um sócio, e projetos para clientes.',
@@ -105,6 +107,8 @@ const en: Partial<Record<Key, string>> = {
   'gervas.face.f4': 'Shows on its face what it is doing: calendar, email, reading, code',
   'gervas.alt': 'Gervas Face chrome head made of cubes',
   'nav.about': 'About',
+  'hero.tagline': 'Automation & full-stack developer · n8n · React · TypeScript · Java',
+  'hero.phrase': 'Perpetually under construction',
   'nav.career': 'Career',
   'about.tag': 'About me',
   'about.text': "I'm Victor, a Systems Analysis and Development student at FIAP. I like taking a manual process and turning it into something that runs on its own: n8n flows, React interfaces and Java APIs. I came from customer service, restaurant floors and event production, and I brought from there the habit of thinking about who is on the other side of the screen. Today I split my time between college, True, the app company I run with a partner, and client projects.",
@@ -139,8 +143,6 @@ export const dictionary: Record<Lang, Partial<Record<Key, string>>> = { pt, en }
 /** Fixed copy that is the same in every language. */
 export const fixed = {
   name: 'Victor Holanda',
-  tagline: 'Automation & full-stack developer · n8n · React · TypeScript · Java',
-  phrase: 'Perpetually under construction',
   email: 'victor.holanda13@hotmail.com',
   github: 'https://github.com/zHobbit02',
   linkedin: 'https://www.linkedin.com/in/victor-holanda-de-oliveira/',
