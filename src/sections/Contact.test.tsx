@@ -11,3 +11,10 @@ test('contato: e-mail, LinkedIn, GitHub e Instagram, sem formulário', () => {
   expect(screen.queryByRole('link', { name: /tiktok/i })).toBeNull();
   expect(screen.queryByRole('form')).toBeNull();
 });
+
+test('botão baixa o currículo em PDF no idioma atual', () => {
+  render(<LangProvider initial="en"><Contact /></LangProvider>);
+  const cv = screen.getByRole('link', { name: /download cv/i });
+  expect(cv.getAttribute('href')).toMatch(/cv\/victor-holanda-cv-en\.pdf$/);
+  expect(cv).toHaveAttribute('download');
+});
