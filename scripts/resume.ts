@@ -125,17 +125,17 @@ function page(lang: Lang): string {
 <style>
   @page { size: A4; margin: 11mm 14mm; }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 8.8pt/1.33 Inter, Arial, sans-serif; color: #1f2328; }
+  body { margin: 0; font: 8.8pt/1.33 Inter, Arial, sans-serif; color: #1f2328; letter-spacing: -0.012em; font-kerning: normal; text-rendering: geometricPrecision; }
   a { color: inherit; text-decoration: none; }
   header { text-align: center; margin-bottom: 5pt; }
-  h1 { margin: 0; font-size: 21pt; font-weight: 700; letter-spacing: 0.02em; color: #111; }
+  h1 { margin: 0; font-size: 21pt; font-weight: 700; letter-spacing: -0.015em; color: #111; }
   .title { margin: 2pt 0 5pt; font-size: 10.5pt; font-weight: 500; color: #3d4450; }
   .links { font-size: 8.6pt; color: #3d4450; }
   .links a { white-space: nowrap; }
   .sep { margin: 0 6pt; color: #9aa0a8; }
   h2 {
     margin: 8pt 0 3pt; padding-bottom: 2pt; border-bottom: 0.8pt solid #1f2328;
-    font-size: 9.6pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #111;
+    font-size: 9.6pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.035em; color: #111;
     break-after: avoid;
   }
   p { margin: 0; }
